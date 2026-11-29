@@ -1,0 +1,17 @@
+{
+  "name": "Arun Gupta — Digital Marketing & Brand Growth",
+  "short_name": "Arun Gupta",
+  "description": "Portfolio of Arun Gupta — Digital Marketing, SEO, Social Media & Brand Growth professional.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f0e6",
+  "theme_color": "#171717",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

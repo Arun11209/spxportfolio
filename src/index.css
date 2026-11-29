@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens — editorial system for Arun Gupta's digital-marketing
+   portfolio. A warm CREAM canvas, OFF-BLACK ink and a single BURNT
+   ORANGE accent, used on a disciplined 60 / 30 / 10 ratio:
+     60% cream canvas · 30% off-black contrast · 10% orange accent.
+   Type: Space Grotesk (display), Inter (body), JetBrains Mono (labels). */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Core palette */
+  --color-cream: #f4f0e6;      /* dominant canvas */
+  --color-cream-deep: #ece7d8; /* secondary cream surface */
+  --color-ink: #171717;        /* off-black */
+  --color-ink-soft: #2b2b2b;   /* elevated off-black surface */
+  --color-ink-mute: #5a5750;   /* muted ink for secondary text on cream */
+  --color-accent: #d96c3f;     /* burnt orange — the 10% */
+  --color-accent-deep: #c25a30;
+  --color-accent-soft: #e79a76;
+
+  /* Hairlines */
+  --line-on-cream: rgba(23, 23, 23, 0.15);
+  --line-on-ink: rgba(244, 240, 230, 0.16);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-blink: blink 1.05s step-end infinite;
+
+  --breakpoint-xs: 420px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                 */
+/* ------------------------------------------------------------------ */
+html {
+  scroll-behavior: auto;
+  overflow-x: hidden;
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--color-accent); color: #fff; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-cream-deep); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+  border-radius: 999px;
+  border: 2px solid var(--color-cream-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Custom cursor only on fine-pointer desktop */
+@media (min-width: 1024px) and (pointer: fine) {
+  .cursor-active, .cursor-active * { cursor: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Surfaces — the 60/30/10 building blocks                             */
+/* ------------------------------------------------------------------ */
+@utility surface-cream {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+@utility surface-cream-deep {
+  background-color: var(--color-cream-deep);
+  color: var(--color-ink);
+}
+@utility surface-ink {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
+/* Cards: flat, editorial, hairline borders — no heavy shadow/gradient */
+@utility card-cream {
+  background-color: var(--color-cream);
+  border: 1px solid var(--line-on-cream);
+}
+@utility card-ink {
+  background-color: var(--color-ink-soft);
+  border: 1px solid var(--line-on-ink);
+}
+
+@utility hairline-cream { border-color: var(--line-on-cream); }
+@utility hairline-ink { border-color: var(--line-on-ink); }
+
+@utility text-accent { color: var(--color-accent); }
+
+/* ------------------------------------------------------------------ */
+/* Layout helpers                                                       */
+/* ------------------------------------------------------------------ */
+@utility container-page {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) { .container-page { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .container-page { padding-inline: 3rem; } }
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* Fine grain — gives the cream an editorial paper feel */
+@utility grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Display headline helper */
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
