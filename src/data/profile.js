@@ -3,7 +3,7 @@
 
 export const profile = {
   name: "Arun Gupta",
-  initials: "AG",
+  initials: "AGs",
 
   // Positioning — marketing-first, technology as the competitive edge.
   role: "Digital Marketing & Brand Growth Professional",

@@ -6,7 +6,7 @@
 export const caseStudies = [
   {
     id: "cs-tiri",
-    slug: "tiri-systems-digital-brand",
+    slug: "tiri-systems-digital-brandsite-activities",
     title: "TIRI Systems — Digital Brand & Website Activities",
     client: "TIRI Systems",
     year: "2026 – Present",
